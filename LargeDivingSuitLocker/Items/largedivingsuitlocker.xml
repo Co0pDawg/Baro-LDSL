@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Items>
+  <!--
+    A five-suit diving suit locker. It is a variant of the vanilla diving suit locker, so it inherits that item's power
+    connection, its link to the oxygen generator and its oxygen tank refill, and follows later vanilla changes to them.
+    The art, name and description are the vanilla legacy item "divingsuitlocker2", which is left untouched.
+    The sprite rectangles and the container layout below are copied from that legacy item; tests/verify.py fails if
+    vanilla changes them.
+  -->
+  <Item name="" identifier="ldsl_largedivingsuitlocker" variantof="divingsuitlocker" nameidentifier="divingsuitlocker2" descriptionidentifier="divingsuitlocker2" tags="container,divingsuitcontainer,divingsuitcontainerhorizontal,oxygentankrefiller" scale="0.6">
+    <Sprite name="Large Diving Suit Locker Horizontal" texture="Content/Items/Containers/DivingSuitLocker.png" depth="0.84" sourcerect="82,0,248,338" origin="0.5,0.5" />
+    <DecorativeSprite name="Diving Suit Locker Frame" texture="Content/Items/Containers/DivingSuitLocker.png" depth="0.82" sourcerect="0,340,232,69" origin="0.5,0.5" offset="0,130" />
+    <DecorativeSprite name="Diving Suit Locker Frame" texture="Content/Items/Containers/DivingSuitLocker.png" depth="0.82" sourcerect="0,340,232,69" origin="0.5,0.5" offset="0,65" />
+    <DecorativeSprite name="Diving Suit Locker Frame" texture="Content/Items/Containers/DivingSuitLocker.png" depth="0.82" sourcerect="0,340,232,69" origin="0.5,0.5" />
+    <DecorativeSprite name="Diving Suit Locker Frame" texture="Content/Items/Containers/DivingSuitLocker.png" depth="0.82" sourcerect="0,340,232,69" origin="0.5,0.5" offset="0,-65" />
+    <DecorativeSprite name="Diving Suit Locker Frame" texture="Content/Items/Containers/DivingSuitLocker.png" depth="0.82" sourcerect="0,340,232,69" origin="0.5,0.5" offset="0,-130" />
+    <!-- Five suits to keep topped up: three times the one-suit locker's draw (the Descendant one-suit locker also draws 30). -->
+    <Powered powerconsumption="30" currpowerconsumption="30" />
+    <ItemContainer capacity="5" slotsperrow="5" itempos="132,-44" iteminterval="0,-65" itemrotation="0" containedspritedepth="0.83">
+      <GuiFrame relativesize="0.25,0.2" minsize="420,150" maxsize="640,220" />
+    </ItemContainer>
+    <!-- Home & Harbor Device Catalog, Storage. The one-suit locker there costs 100 marks, 3 iron and 2 rubber (max 20). The base game ignores this element when the expansion is off. -->
+    <CatalogItem catalog="devicecatalog" category="storage" cost="400" attachestofloor="false" maxperoutpost="5">
+      <ResourceCost item="iron" amount="10" />
+      <ResourceCost item="rubber" amount="6" />
+    </CatalogItem>
+  </Item>
+</Items>
