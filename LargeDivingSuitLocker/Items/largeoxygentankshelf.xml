@@ -7,9 +7,10 @@
     oxygen source while powered; the legacy shelf's own refill (a StatusEffect on its Containable) is not copied, and
     the Containable is inherited unchanged, so tanks are not refilled twice.
     The art, sprite rectangle, scale and container layout are copied from the legacy item, which is left untouched;
-    tests/verify.py fails if vanilla changes them. The name is this package's; the description is the legacy shelf's.
+    tests/verify.py fails if vanilla changes them. The name is this package's (nameidentifier is set because the base's "oxygentankshelf" would otherwise be
+    inherited); the description is the legacy shelf's.
   -->
-  <Item name="" identifier="ldsl_largeoxygentankshelf" variantof="oxygentankshelf2" descriptionidentifier="oxygentankshelf" scale="0.6">
+  <Item name="" identifier="ldsl_largeoxygentankshelf" variantof="oxygentankshelf2" nameidentifier="ldsl_largeoxygentankshelf" descriptionidentifier="oxygentankshelf" scale="0.6">
     <Sprite name="Oxygen Tank Shelf" texture="Content/Items/Containers/DivingSuitLocker.png" depth="0.84" sourcerect="0,0,92,338" origin="0.5,0.5" />
     <!-- Ten tanks: the legacy tall shelf's own draw (the three-tank shelf draws 30). -->
     <Powered powerconsumption="50" currpowerconsumption="50" />

@@ -118,6 +118,7 @@ def check_item(
     dlc_locker: ET.Element | None,
     catalogs: ET.Element,
     materials: ET.Element,
+    containers: ET.Element,
 ) -> None:
     """Check one add-on item: variant, layout, power and catalog against the base package, art, subcategory, texts."""
     raw = spec.file.read_text(encoding="utf-8")
@@ -130,6 +131,9 @@ def check_item(
         return
     check(item.get("variantof") == spec.variant_of, f"{spec.identifier} is not a variant of vanilla {spec.variant_of}")
     check(item.get("variantof") == base_item.get("variantof"), f"{spec.identifier} and its base item have different variantof")
+    # Refill and accepted items are inherited from the vanilla item; declaring any here could add a second refill.
+    for tag in ("StatusEffect", "Vent", "Containable"):
+        check(item.find(f".//{tag}") is None, f"{spec.identifier} declares a <{tag}>; it must inherit the vanilla item's")
     check(item.get("tags") == base_item.get("tags"), f"{spec.identifier} tags differ from the base item")
     check(item.get("scale") == base_item.get("scale"), f"{spec.identifier} scale differs from the base item")
     check(
@@ -206,7 +210,15 @@ def check_item(
     if dlc_locker is not None:
         check(item.get("subcategory") == dlc_locker.get("subcategory"), f"{spec.identifier} subcategory differs from the expansion's Descendant locker")
 
-    # Texts: the name is this package's and not a vanilla name, the description is vanilla's.
+    # Texts: the name is this package's and not a vanilla name, the description is vanilla's. A variant keeps the
+    # base's nameidentifier unless it sets its own, so resolve the key the game will actually read.
+    vanilla_base = item_by_id(containers, spec.variant_of)
+    check(vanilla_base is not None, f"vanilla {spec.variant_of} is gone")
+    key = next(
+        (s.get("nameidentifier") for s in (item, vanilla_base) if s is not None and s.get("nameidentifier")),
+        item.get("identifier"),
+    )
+    check(key == spec.identifier, f"{spec.identifier} is named by entityname.{key}, not its own text")
     name = texts.find(f"entityname.{spec.identifier}")
     check(name is not None and bool((name.text or "").strip()), f"entityname.{spec.identifier} is missing")
     check(
@@ -271,6 +283,7 @@ def main() -> int:
     check(dlc_locker is not None, f"the expansion's {DLC_LOCKER_ID} is gone")
     catalogs = ET.parse(dlc / "Content" / "Items" / "Tools" / "catalogs.xml").getroot()
     materials = ET.parse(game / "Content" / "Items" / "Materials" / "materials.xml").getroot()
+    containers = ET.parse(game / "Content" / "Items" / "Containers" / "containers.xml").getroot()
     owners: dict[str, list[str]] = {spec.identifier: [] for spec in ITEMS}
     for folder in (game / "Content", dlc / "Content", BASE_PACKAGE_DIR, PACKAGE_DIR):
         for path in item_xml_files(folder):
@@ -284,7 +297,7 @@ def main() -> int:
                     owners[identifier].append(str(path))
     sizes: dict[Path, tuple[int, int]] = {}
     for spec in ITEMS:
-        check_item(spec, game, dlc, token, sizes, texts, vanilla_texts, dlc_locker, catalogs, materials)
+        check_item(spec, game, dlc, token, sizes, texts, vanilla_texts, dlc_locker, catalogs, materials, containers)
         check(owners[spec.identifier] == [str(spec.file)], f"{spec.identifier} is defined in {owners[spec.identifier]}")
 
     if failures:

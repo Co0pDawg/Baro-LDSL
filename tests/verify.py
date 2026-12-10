@@ -76,6 +76,17 @@ def attr(element, name):
     return None
 
 
+def name_key(item, vanilla_base):
+    """Return the text key the game names an item by: its nameidentifier, else the one it inherits, else its identifier.
+
+    A variant keeps every attribute of its base that it does not set, nameidentifier included.
+    """
+    for source in (item, vanilla_base):
+        if source is not None and source.get("nameidentifier"):
+            return source.get("nameidentifier")
+    return item.get("identifier")
+
+
 def check_shelf(game, containers, materials, device_catalog, package_texts):
     """Check the large oxygen tank shelf against vanilla's current and legacy shelves."""
     shelf_items = list(ET.parse(SHELF_FILE).getroot().iter("Item"))
@@ -146,6 +157,7 @@ def check_shelf(game, containers, materials, device_catalog, package_texts):
                     "the large shelf should cost more than one small shelf and less than the same number of tanks in small shelves",
                 )
 
+    check(name_key(shelf, base) == SHELF_ID, f"the shelf is named by entityname.{name_key(shelf, base)}, not its own text")
     check(f"<entityname.{SHELF_ID}>" in package_texts, f"text entityname.{SHELF_ID} is missing from {TEXT_FILE.name}")
     vanilla_texts = (game / "Content" / "Texts" / "English" / "EnglishVanilla.xml").read_text(encoding="utf-8")
     check(f"<entitydescription.{shelf.get('descriptionidentifier')}>" in vanilla_texts, "the shelf's description text is gone")
@@ -190,6 +202,7 @@ def main():
     check(base.find("ItemContainer/GuiFrame") is not None, f"vanilla {BASE_ID} lost its container <GuiFrame>")
     check(base.find("CatalogItem") is None, f"vanilla {BASE_ID} now defines its own <CatalogItem>; the variant would inherit it")
     check(legacy.get("category") == "Legacy", f"vanilla {LEGACY_ID} is no longer a Legacy item; this mod may be redundant")
+    check(name_key(item, base) == LEGACY_ID, f"the locker is named by entityname.{name_key(item, base)}, not the legacy {LEGACY_ID}")
 
     check(sprites(item) == sprites(legacy), f"sprites differ from vanilla {LEGACY_ID}: {sprites(item)} vs {sprites(legacy)}")
     check(item.get("scale") == legacy.get("scale"), "scale differs from the legacy item")
