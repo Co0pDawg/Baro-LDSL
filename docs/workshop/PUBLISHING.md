@@ -1,10 +1,16 @@
 # Publishing to the Steam Workshop
 
-The in-game steps for Barotrauma 1.15.38.1. One package:
+The in-game steps for Barotrauma 1.15.38.1. Two packages, each its own Workshop item; publish each the same way:
 
 | Package (filelist `name` = Workshop title) | LocalMods folder | Page | Preview |
 |---|---|---|---|
 | `Large Diving Suit Locker` | `LargeDivingSuitLocker` | `description.bbcode` | `preview.png` (drawn by `tools/make_preview.py`, not committed) |
+| `Large Diving Suit Locker - Descendant` | `LargeDivingSuitLockerDescendant` | `descendant-description.bbcode` | none drawn yet; take an in-game screenshot (512x512, under 1 MB) |
+
+The Descendant add-on needs Home & Harbor. Run `tests/verify_descendant.py` before publishing it, and use its own
+title, page and change note in place of the base package's below (Tags "Item", "Equipment"; change note: `First
+release. A five-suit diving suit locker in the Home & Harbor Descendant style. Needs Home & Harbor. For Barotrauma
+1.15.38.1.`). Don't list the base package under Required Items: the add-on does not need it.
 
 `modversion` is 1.0.0. UI names in quotes are the game's English texts, cited as `EnglishVanilla.xml:<line>`
 (in `<Barotrauma>/Content/Texts/English/`). Names marked *(Steam)* are Steam's own web pages, not game texts.
@@ -107,3 +113,4 @@ Workshop description.
 | Package | `steamworkshopid` |
 |---|---|
 | Large Diving Suit Locker | (not published yet) |
+| Large Diving Suit Locker - Descendant | (not published yet) |

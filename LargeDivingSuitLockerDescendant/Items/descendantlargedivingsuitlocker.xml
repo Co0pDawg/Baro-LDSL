@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Items>
+  <!--
+    A five-suit diving suit locker in the Home & Harbor Descendant style. It is a variant of the vanilla diving suit
+    locker, like the base Large Diving Suit Locker, so it inherits that item's power connection, its link to the oxygen
+    generator and its oxygen tank refill. Its layout (five rows, suits lying down, helmet cubby on the left) is the base
+    item's, and its art is pieced together from the expansion's DescendantContainers.png: the dark panel wall as the back,
+    and the crate shelf's posts and rails as the frame. The texture is read from the expansion's folder, so this package
+    loads it only when Home & Harbor is enabled (see filelist.xml).
+    Offsets are in sheet pixels from the body's centre (y up) with origin 0,0 (each piece's top-left corner); the game
+    multiplies them by the item's scale. tests/verify_descendant.py checks every rectangle against the sheet.
+  -->
+  <Item name="" identifier="ldsl_descendantlargedivingsuitlocker" variantof="divingsuitlocker" descriptionidentifier="divingsuitlocker2" tags="container,divingsuitcontainer,divingsuitcontainerhorizontal,oxygentankrefiller" subcategory="descendants" scale="0.6">
+    <Sprite name="Descendant Panel Wall" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.84" sourcerect="300,400,248,338" origin="0.5,0.5" />
+    <DecorativeSprite name="Left Post" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.82" sourcerect="720,366,19,338" origin="0,0" offset="-124,169" />
+    <DecorativeSprite name="Right Post" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.82" sourcerect="890,366,22,338" origin="0,0" offset="102,169" />
+    <DecorativeSprite name="Helmet Shelf Rail" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.82" sourcerect="738,425,56,16" origin="0,0" offset="-105,169" />
+    <DecorativeSprite name="Suit Shelf Rail" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.82" sourcerect="738,425,152,16" origin="0,0" offset="-50,169" />
+    <DecorativeSprite name="Helmet Shelf Rail" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.82" sourcerect="738,425,56,16" origin="0,0" offset="-105,101" />
+    <DecorativeSprite name="Suit Shelf Rail" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.82" sourcerect="738,425,152,16" origin="0,0" offset="-50,101" />
+    <DecorativeSprite name="Helmet Shelf Rail" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.82" sourcerect="738,425,56,16" origin="0,0" offset="-105,36" />
+    <DecorativeSprite name="Suit Shelf Rail" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.82" sourcerect="738,425,152,16" origin="0,0" offset="-50,36" />
+    <DecorativeSprite name="Helmet Shelf Rail" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.82" sourcerect="738,425,56,16" origin="0,0" offset="-105,-29" />
+    <DecorativeSprite name="Suit Shelf Rail" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.82" sourcerect="738,425,152,16" origin="0,0" offset="-50,-29" />
+    <DecorativeSprite name="Helmet Shelf Rail" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.82" sourcerect="738,425,56,16" origin="0,0" offset="-105,-94" />
+    <DecorativeSprite name="Suit Shelf Rail" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.82" sourcerect="738,425,152,16" origin="0,0" offset="-50,-94" />
+    <DecorativeSprite name="Helmet Shelf Rail" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.82" sourcerect="738,425,56,16" origin="0,0" offset="-105,-153" />
+    <DecorativeSprite name="Suit Shelf Rail" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.82" sourcerect="738,425,152,16" origin="0,0" offset="-50,-153" />
+    <DecorativeSprite name="Helmet Cubby Divider" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.815" sourcerect="726,366,10,338" origin="0,0" offset="-54,169" />
+    <DecorativeSprite name="Header Plate" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.81" sourcerect="4,566,88,14" origin="0,0" offset="-18,168" />
+    <!-- Five suits to keep topped up: three times the one-suit locker's draw, as the base large locker (the Descendant one-suit locker also draws 30). -->
+    <Powered powerconsumption="30" currpowerconsumption="30" />
+    <!-- The base large locker's container layout: one suit per row, lying down, helmet in the left cubby. -->
+    <ItemContainer capacity="5" slotsperrow="5" itempos="132,-44" iteminterval="0,-65" itemrotation="0" containedspritedepth="0.83">
+      <GuiFrame relativesize="0.25,0.2" minsize="420,150" maxsize="640,220" />
+    </ItemContainer>
+    <!-- Home & Harbor Device Catalog, Storage, priced as the base large locker. -->
+    <CatalogItem catalog="devicecatalog" category="storage" cost="400" attachestofloor="false" maxperoutpost="5">
+      <ResourceCost item="iron" amount="10" />
+      <ResourceCost item="rubber" amount="6" />
+    </CatalogItem>
+  </Item>
+</Items>

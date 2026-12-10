@@ -16,3 +16,16 @@ Agents can't launch the game, so a person runs these. Enable **Large Diving Suit
 | 9 | Limit | Place more than five in one outpost. | The sixth is refused. |
 | 10 | No expansion | Disable Home & Harbor, keep the mod on, start the game. | No errors; the item is in the submarine editor. |
 | 11 | Assigned Suits | With Assigned Suits and home lockers on, assign a suit while it's in the large locker, have its owner wear it, and send a bot to clean up spare suits. | The bot fills four slots and leaves one empty for the assigned suit. |
+
+## Descendant add-on
+
+Enable **Large Diving Suit Locker - Descendant** from `LocalMods`, with Home & Harbor on. The base package may be on or off; run D1-D4 once with each.
+
+| # | Area | Do | Expect |
+|---|---|---|---|
+| D0 | Load | Start the game and open the console. | No red or yellow lines mentioning `Large Diving Suit Locker - Descendant` or `ldsl_descendantlargedivingsuitlocker`. |
+| D1 | Editor | Submarine editor, search "Large Diving Suit Locker (Descendants)". | Listed under Diving (Descendants). Navy posts and five shelf rails over a dark panel wall, a narrow cubby on the left of each row and a blue plate on the top rail. Flip it horizontally: the art mirrors cleanly. |
+| D2 | Storage | Put in five diving suits. | Five slots in one row; each suit lies on its own shelf, helmet in the left cubby, behind the rails. |
+| D3 | Power and catalog | Repeat checks 2, 5 and 6 above for this item. | 400 marks, 10 iron, 6 rubber; draws 30; refills like the normal locker. |
+| D4 | Save | Save, quit and reload. | The locker and its suits are still there. |
+| D5 | No expansion | Disable Home & Harbor, keep this package on, start the game. | No errors; the item is simply absent. |

@@ -24,6 +24,13 @@ The base game still contains the old five-suit locker, but only as a legacy item
 - It is a variant of the vanilla diving suit locker, so a mod that overrides that locker also changes this one's power, wiring and refill behaviour.
 - With [Assigned Suits](https://github.com/Co0pDawg/Baro-Assigned-Suits) it counts as a home locker, and holds one slot for each assigned suit that is out.
 
+## Descendant add-on
+
+`LargeDivingSuitLockerDescendant/` is a second package, **Large Diving Suit Locker - Descendant**, with its own Workshop page. It adds "Large Diving Suit Locker (Descendants)" (`ldsl_descendantlargedivingsuitlocker`): the same five-suit locker, layout, power, refill, oxygen generator link and Device Catalog entry as the base item, drawn in the Home & Harbor Descendant style. Its art is pieced together from the expansion's own `DescendantContainers.png` (panel wall, crate-shelf posts and rails, the Descendant locker's header plate) and read from the expansion's folder, so this repo holds none of it.
+
+- **Needs the Home & Harbor DLC.** Its files sit in a group that loads only when Home & Harbor is enabled; without the expansion the package loads nothing and reports no errors.
+- It does not need the base package, and the two can be enabled together. It is listed under Diving, in the Descendants subcategory.
+
 ## Credits
 
 The locker art, name and description are Barotrauma's own (FakeFish / Undertow Games), used from the installed game; this repo contains no game art. The MIT license covers this mod's XML and scripts.
@@ -34,4 +41,4 @@ The Workshop page text is `docs/workshop/description.bbcode`, and `docs/workshop
 
 ## Development
 
-`python -I -B tests/verify.py` checks the package against the installed game: the vanilla items it builds on, the art rectangles, the texts and the Device Catalog. Run it after each game update. In-game checks are in `TESTING.md`.
+`python -I -B tests/verify.py` checks the package against the installed game: the vanilla items it builds on, the art rectangles, the texts and the Device Catalog. `python -I -B tests/verify_descendant.py` checks the Descendant add-on: the Home & Harbor load group, the `%ModDir:Home & Harbor Expansion%` texture paths, every rectangle against the expansion's sheet, a unique identifier, and the layout, power and catalog entry against the base item. Run both after each game update. In-game checks are in `TESTING.md`.
