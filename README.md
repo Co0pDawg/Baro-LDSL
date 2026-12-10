@@ -28,6 +28,10 @@ The base game still contains the old five-suit locker, but only as a legacy item
 
 The locker art, name and description are Barotrauma's own (FakeFish / Undertow Games), used from the installed game; this repo contains no game art. The MIT license covers this mod's XML and scripts.
 
+## Steam Workshop
+
+The Workshop page text is `docs/workshop/description.bbcode`, and `docs/workshop/PUBLISHING.md` has the publish steps. `python -I -B tools/make_preview.py "<Barotrauma install dir>"` draws the 512x512 preview from the installed game's art (needs Pillow). The image is git-ignored, since this repo holds no game art.
+
 ## Development
 
 `python -I -B tests/verify.py` checks the package against the installed game: the vanilla items it builds on, the art rectangles, the texts and the Device Catalog. Run it after each game update. In-game checks are in `TESTING.md`.
