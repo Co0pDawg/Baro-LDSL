@@ -35,7 +35,14 @@ class ItemSpec(NamedTuple):
     base_file: Path
     base_identifier: str
     variant_of: str
+    refill_from: str | None  # The expansion item whose Vent refill override this item copies, or None for none.
 
+
+EXPECTED_FILES = [
+    ("Item", "%ModDir%/Items/descendantlargedivingsuitlocker.xml"),
+    ("Item", "%ModDir%/Items/descendantlargeoxygentankshelf.xml"),
+    ("Text", "%ModDir%/Texts/English.xml"),
+]
 
 ITEMS = (
     ItemSpec(
@@ -44,6 +51,7 @@ ITEMS = (
         BASE_PACKAGE_DIR / "Items" / "largedivingsuitlocker.xml",
         "ldsl_largedivingsuitlocker",
         "divingsuitlocker",
+        None,
     ),
     ItemSpec(
         PACKAGE_DIR / "Items" / "descendantlargeoxygentankshelf.xml",
@@ -51,6 +59,7 @@ ITEMS = (
         BASE_PACKAGE_DIR / "Items" / "largeoxygentankshelf.xml",
         "ldsl_largeoxygentankshelf",
         "oxygentankshelf2",
+        "descendantoxygentankshelf",
     ),
 )
 
@@ -63,9 +72,21 @@ def check(condition: bool, message: str) -> None:
         failures.append(message)
 
 
+def is_game_dir(path: str) -> bool:
+    """Return whether path looks like a Barotrauma install folder."""
+    return (Path(path) / "Content" / "Items" / "Containers" / "containers.xml").is_file()
+
+
 def find_game_dir(argv: Sequence[str]) -> Path:
-    """Return the Barotrauma install folder from the command line, BAROTRAUMA_DIR or a Steam default."""
-    candidates = [argv[1]] if len(argv) > 1 else []
+    """Return the Barotrauma install folder from the command line, BAROTRAUMA_DIR or a Steam default.
+
+    An install folder given on the command line must be valid; it never falls through to the defaults.
+    """
+    if len(argv) > 1:
+        if not is_game_dir(argv[1]):
+            sys.exit(f"{argv[1]} is not a Barotrauma install folder (no Content/Items/Containers/containers.xml).")
+        return Path(argv[1])
+    candidates: list[str] = []
     if os.environ.get("BAROTRAUMA_DIR"):
         candidates.append(os.environ["BAROTRAUMA_DIR"])
     candidates += [
@@ -74,7 +95,7 @@ def find_game_dir(argv: Sequence[str]) -> Path:
         "D:/SteamLibrary/steamapps/common/Barotrauma",
     ]
     for candidate in candidates:
-        if (Path(candidate) / "Content" / "Items" / "Containers" / "containers.xml").is_file():
+        if is_game_dir(candidate):
             return Path(candidate)
     sys.exit("Barotrauma install not found; pass its folder or set BAROTRAUMA_DIR.")
 
@@ -102,6 +123,11 @@ def lower_attrs(element: ET.Element) -> dict[str, str]:
     return {name.lower(): value for name, value in element.attrib.items()}
 
 
+def shape(element: ET.Element) -> tuple[str, dict[str, str], list[object]]:
+    """Return an element's tag, lower-cased attributes and children's shapes, for comparing XML structure."""
+    return element.tag, lower_attrs(element), [shape(child) for child in element]
+
+
 def item_xml_files(folder: Path) -> Iterator[Path]:
     """Yield every XML file under folder that may hold items."""
     yield from (p for p in folder.rglob("*.xml") if "Texts" not in p.parts)
@@ -116,12 +142,12 @@ def check_item(
     texts: ET.Element,
     vanilla_texts: str,
     dlc_locker: ET.Element | None,
+    dlc_items: ET.Element,
     catalogs: ET.Element,
     materials: ET.Element,
     containers: ET.Element,
 ) -> None:
     """Check one add-on item: variant, layout, power and catalog against the base package, art, subcategory, texts."""
-    raw = spec.file.read_text(encoding="utf-8")
     mod_root = ET.parse(spec.file).getroot()
     check(len(list(mod_root.iter("Item"))) == 1, f"{spec.file.name} must define exactly one item")
     item = item_by_id(mod_root, spec.identifier)
@@ -131,9 +157,27 @@ def check_item(
         return
     check(item.get("variantof") == spec.variant_of, f"{spec.identifier} is not a variant of vanilla {spec.variant_of}")
     check(item.get("variantof") == base_item.get("variantof"), f"{spec.identifier} and its base item have different variantof")
-    # Refill and accepted items are inherited from the vanilla item; declaring any here could add a second refill.
-    for tag in ("StatusEffect", "Vent", "Containable"):
-        check(item.find(f".//{tag}") is None, f"{spec.identifier} declares a <{tag}>; it must inherit the vanilla item's")
+    # Refill and accepted items are inherited from the vanilla item. The only override allowed is the Descendant
+    # shelf's faster Vent refill, which must equal the expansion's own Descendant small shelf's override.
+    check(item.find(".//Containable") is None, f"{spec.identifier} declares a <Containable>; it must inherit the vanilla item's")
+    vents = item.findall(".//Vent")
+    effects = item.findall(".//StatusEffect")
+    if spec.refill_from is None:
+        check(not vents and not effects, f"{spec.identifier} declares a <Vent> or <StatusEffect>; it must inherit the vanilla item's")
+    else:
+        source = item_by_id(dlc_items, spec.refill_from)
+        source_vents = source.findall("Vent") if source is not None else []
+        check(len(source_vents) == 1, f"the expansion's {spec.refill_from} no longer has exactly one <Vent> override")
+        check(
+            len(vents) == 1 and item.find("Vent") is vents[0] and len(effects) == len(vents[0].findall("StatusEffect")),
+            f"{spec.identifier} must declare one top-level <Vent> and no other StatusEffect",
+        )
+        if len(vents) == 1 and len(source_vents) == 1:
+            check(
+                shape(vents[0]) == shape(source_vents[0]),
+                f"{spec.identifier} <Vent> override differs from the expansion's {spec.refill_from}: "
+                f"{shape(vents[0])} vs {shape(source_vents[0])}",
+            )
     check(item.get("tags") == base_item.get("tags"), f"{spec.identifier} tags differ from the base item")
     check(item.get("scale") == base_item.get("scale"), f"{spec.identifier} scale differs from the base item")
     check(
@@ -182,11 +226,9 @@ def check_item(
     )
     sprites = [e for e in item if e.tag in ("Sprite", "DecorativeSprite")]
     check(len(sprites) > 1, f"{spec.identifier} has no DecorativeSprites")
-    check(
-        raw.count(token.replace("&", "&amp;") + "/") == len(sprites),
-        f"{spec.identifier}: every sprite texture must start with {token} (written &amp;)",
-    )
-    for sprite in sprites:
+    icons = item.findall("InventoryIcon")
+    check(len(icons) == 1, f"{spec.identifier} needs one <InventoryIcon> for its editor and catalog tile")
+    for sprite in sprites + icons:
         texture = sprite.get("texture", "")
         check(texture.startswith(token + "/"), f"texture {texture} is not under {token}")
         path = dlc / texture.removeprefix(token + "/")
@@ -201,11 +243,12 @@ def check_item(
             x >= 0 and y >= 0 and w > 0 and h > 0 and x + w <= width and y + h <= height,
             f"{spec.identifier} {sprite.get('name')} sourcerect {x},{y},{w},{h} is outside {path.name} ({width}x{height})",
         )
-        depth = float(sprite.get("depth", "0"))
-        check(0 < depth < 1, f"{spec.identifier} {sprite.get('name')} depth {depth} is outside 0..1")
+        if sprite.tag != "InventoryIcon":
+            depth = float(sprite.get("depth", "0"))
+            check(0 < depth < 1, f"{spec.identifier} {sprite.get('name')} depth {depth} is outside 0..1")
     for element in item.iter():
         texture = element.get("texture")
-        if texture is not None and element.tag not in ("Sprite", "DecorativeSprite"):
+        if texture is not None and element.tag not in ("Sprite", "DecorativeSprite", "InventoryIcon"):
             check((game / texture).is_file(), f"texture {texture} not found in the game folder")
     if dlc_locker is not None:
         check(item.get("subcategory") == dlc_locker.get("subcategory"), f"{spec.identifier} subcategory differs from the expansion's Descendant locker")
@@ -262,12 +305,16 @@ def main() -> int:
             f"dependency SteamAppIds {dependency.get('SteamAppIds')} is not Home & Harbor's {dlc_package.get('steamappid')}",
         )
         check(dependency.get("isoptional", "").lower() == "true", "the dependency must be optional, so the package loads without the DLC")
+        identifier = (dependency.get("identifier") or "").strip()
+        check(bool(identifier), "the dependency has no identifier for the Conditional to name")
         conditionals = groups[0].findall("Conditional")
         check(
-            len(conditionals) == 1 and conditionals[0].get("dependencies") == dependency.get("identifier"),
+            bool(identifier) and len(conditionals) == 1 and conditionals[0].get("dependencies") == identifier,
             "the FileGroup's <Conditional> does not name the Home & Harbor dependency",
         )
-        listed = sorted(e.get("file", "").replace("%ModDir%/", "") for e in groups[0] if e.tag != "Conditional")
+        entries = [(e.tag, e.get("file", "")) for e in groups[0] if e.tag != "Conditional"]
+        check(entries == EXPECTED_FILES, f"the FileGroup loads {entries}, expected {EXPECTED_FILES}")
+        listed = sorted(file.replace("%ModDir%/", "") for _, file in entries)
     check("LargeDivingSuitLocker" not in (PACKAGE_DIR / "filelist.xml").read_text(encoding="utf-8").replace(
         "LargeDivingSuitLockerDescendant", ""), "the filelist must not reference the base package")
     on_disk = sorted(
@@ -285,19 +332,23 @@ def main() -> int:
     materials = ET.parse(game / "Content" / "Items" / "Materials" / "materials.xml").getroot()
     containers = ET.parse(game / "Content" / "Items" / "Containers" / "containers.xml").getroot()
     owners: dict[str, list[str]] = {spec.identifier: [] for spec in ITEMS}
-    for folder in (game / "Content", dlc / "Content", BASE_PACKAGE_DIR, PACKAGE_DIR):
+    for folder, ours in ((game / "Content", False), (dlc / "Content", False), (BASE_PACKAGE_DIR, True), (PACKAGE_DIR, True)):
         for path in item_xml_files(folder):
             try:
                 root = ET.parse(path).getroot()
-            except ET.ParseError:
-                continue  # A game file that is not well-formed XML cannot define these items.
+            except ET.ParseError as err:
+                # A game file that is not well-formed XML cannot define these items; a file in this repo must parse.
+                check(not ours, f"{path} does not parse: {err}")
+                continue
             for element in root.iter():
+                if element.tag.lower() != "item":
+                    continue  # Only <Item> elements define items; other identifier attributes are references.
                 identifier = (element.get("identifier") or "").lower()
                 if identifier in owners:
                     owners[identifier].append(str(path))
     sizes: dict[Path, tuple[int, int]] = {}
     for spec in ITEMS:
-        check_item(spec, game, dlc, token, sizes, texts, vanilla_texts, dlc_locker, catalogs, materials, containers)
+        check_item(spec, game, dlc, token, sizes, texts, vanilla_texts, dlc_locker, dlc_items, catalogs, materials, containers)
         check(owners[spec.identifier] == [str(spec.file)], f"{spec.identifier} is defined in {owners[spec.identifier]}")
 
     if failures:

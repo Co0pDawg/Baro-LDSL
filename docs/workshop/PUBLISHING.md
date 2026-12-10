@@ -18,7 +18,8 @@ Home & Harbor. For Barotrauma 1.15.38.1.`). Don't list the base package under Re
 ## Before you start
 
 - [ ] Cooper's in-game checks in `TESTING.md` pass. Don't upload before they do.
-- [ ] `python -I -B tests/verify.py "<Barotrauma install dir>"` prints `OK`.
+- [ ] `python -I -B tests/verify.py "<Barotrauma install dir>"` prints `OK`. For the Descendant add-on, also
+  `python -I -B tests/verify_descendant.py "<Barotrauma install dir>"` (needs Home & Harbor installed).
 - [ ] Draw the preview (needs Pillow). It is 512x512 and under 1 MB; the game refuses a larger file
   (`EnglishVanilla.xml:230`). It contains the game's own art, so `.gitignore` keeps it out of the repo.
 
@@ -26,9 +27,11 @@ Home & Harbor. For Barotrauma 1.15.38.1.`). Don't list the base package under Re
   python -I -B tools/make_preview.py "<Barotrauma install dir>"
   ```
 
-  This writes `docs/workshop/preview.png`.
-- [ ] `<Barotrauma>/LocalMods/LargeDivingSuitLocker` matches the repo's `LargeDivingSuitLocker` folder. If it
-  doesn't, copy the folder over it. On 2026-12-09 the two were identical.
+  This writes `docs/workshop/preview.png`. For the Descendant add-on, take an in-game screenshot of the locker and
+  shelf instead and crop it to 512x512, under 1 MB; don't commit it either.
+- [ ] `<Barotrauma>/LocalMods/LargeDivingSuitLocker` matches the repo's `LargeDivingSuitLocker` folder, and for the
+  add-on `<Barotrauma>/LocalMods/LargeDivingSuitLockerDescendant` matches `LargeDivingSuitLockerDescendant`. If not,
+  copy the folder over it. On 2026-12-09 the base package's two were identical.
 
 ### Two things the publish button does to the filelist
 
@@ -42,7 +45,8 @@ Home & Harbor. For Barotrauma 1.15.38.1.`). Don't list the base package under Re
 
 1. Main menu: "Mods" (`settingstab.mods`, `EnglishVanilla.xml:177`).
 2. The "Publish" tab (`workshopmenutab.publish`, `EnglishVanilla.xml:277`).
-3. Under "Not published" (`EnglishVanilla.xml:285`), select **Large Diving Suit Locker**.
+3. Under "Not published" (`EnglishVanilla.xml:285`), select **Large Diving Suit Locker** (for the add-on,
+   **Large Diving Suit Locker - Descendant**).
 
 ## 2. Fill in the form
 
@@ -65,11 +69,13 @@ in the Steam overlay; accept it.
 
 ## 3. Record the Workshop id
 
-Open `<Barotrauma>/LocalMods/LargeDivingSuitLocker/filelist.xml`, check it now has a `steamworkshopid="..."`
+Open `<Barotrauma>/LocalMods/LargeDivingSuitLocker/filelist.xml` (for the add-on,
+`<Barotrauma>/LocalMods/LargeDivingSuitLockerDescendant/filelist.xml`), check it now has a `steamworkshopid="..."`
 attribute, and write the id in the table at the end of this file. Also add the same `steamworkshopid` attribute
-to the repo's `LargeDivingSuitLocker/filelist.xml` (it is hand-written, not generated), so copying the folder
-over LocalMods later keeps the id: a copy without it would make the game publish a new Workshop item instead of
-updating this one. `tests/verify.py` ignores the extra attribute.
+to the matching repo filelist, `LargeDivingSuitLocker/filelist.xml` or `LargeDivingSuitLockerDescendant/filelist.xml`
+(both are hand-written, not generated), so copying the folder over LocalMods later keeps the id: a copy without it
+would make the game publish a new Workshop item instead of updating this one. `tests/verify.py` and
+`tests/verify_descendant.py` ignore the extra attribute.
 
 ## 4. Subscribe test
 
@@ -77,8 +83,11 @@ updating this one. `tests/verify.py` ignores the extra attribute.
 2. The game installs the Workshop copy right after the publish, so it should already be listed. Subscribe to the
    Hidden item on Steam only if it is missing (the owner can see Hidden items).
 3. Enable it, start a round and open the console (F3): no red or yellow lines mentioning
-   `Large Diving Suit Locker` or `ldsl_largedivingsuitlocker`. Open the submarine editor and find "Large Diving
-   Suit Locker" under Diving.
+   `Large Diving Suit Locker`, `ldsl_largedivingsuitlocker` or `ldsl_largeoxygentankshelf`. Open the submarine
+   editor and find "Large Diving Suit Locker" and "Large Oxygen Tank Shelf" under Diving. For the add-on (with
+   Home & Harbor on): no lines mentioning `Large Diving Suit Locker - Descendant`,
+   `ldsl_descendantlargedivingsuitlocker` or `ldsl_descendantlargeoxygentankshelf`, and both "(Descendants)"
+   items are under Diving, Descendants.
 4. Disable the Workshop copy and enable the LocalMods copy again for development.
 
 ## 5. Switch to Public
@@ -101,9 +110,11 @@ Workshop description.
 
 ## 8. Updating later
 
-1. After a game update, run `tests/verify.py`. Fix the item if it fails, then copy the repo's package folder over
-   LocalMods (the `steamworkshopid` in the repo filelist keeps the item the same).
-2. For a change, bump `modversion` in `LargeDivingSuitLocker/filelist.xml` and add a `CHANGELOG.md` entry.
+1. After a game update, run `tests/verify.py` (and, after a game or Home & Harbor update, `tests/verify_descendant.py`).
+   Fix the items if it fails, then copy the repo's package folder over LocalMods (the `steamworkshopid` in the repo
+   filelist keeps the item the same).
+2. For a change, bump `modversion` in `LargeDivingSuitLocker/filelist.xml` (or
+   `LargeDivingSuitLockerDescendant/filelist.xml` for the add-on) and add a `CHANGELOG.md` entry under that package.
 3. "Mods", "Publish" tab, select the item under "Published". Check "Mod version": the game adds 1 to the last
    number when the version equals the Workshop copy's. Write a change note and press "Update"
    (`EnglishVanilla.xml:314`).

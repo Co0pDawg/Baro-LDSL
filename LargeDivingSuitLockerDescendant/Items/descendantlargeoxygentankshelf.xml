@@ -4,7 +4,9 @@
     A ten-tank oxygen tank shelf in the Home & Harbor Descendant style, to stand beside the Descendant large locker.
     It is a variant of the current small shelf "oxygentankshelf2", like the base Large Oxygen Tank Shelf, so it
     inherits that item's power connection, wiring panel, oxygen generator link, Containable and Vent refill (one refill,
-    not two). Its footprint and container layout are the base large shelf's (the legacy tall shelf's), and its art is
+    not two). Like the expansion's own Descendant three-tank shelf (descendantoxygentankshelf), it draws 50 power and
+    refills at 1.5 instead of 1.0: the <Vent> below copies that item's override exactly, and tests/verify_descendant.py
+    compares the two. Its footprint and container layout are the base large shelf's (the legacy tall shelf's), and its art is
     pieced together from the expansion's DescendantContainers.png in the same way as the Descendant locker.
     Offsets are in sheet pixels from the body's centre (y up) with origin 0,0 (each piece's top-left corner).
   -->
@@ -20,8 +22,15 @@
     <DecorativeSprite name="Shelf Rail" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.82" sourcerect="738,425,64,16" origin="0,0" offset="-32,-153" />
     <DecorativeSprite name="Column Divider" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.815" sourcerect="726,366,10,338" origin="0,0" offset="-6,169" />
     <DecorativeSprite name="Header Plate" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.81" sourcerect="4,566,44,14" origin="0,0" offset="-22,168" />
-    <!-- Ten tanks: the legacy tall shelf's own draw, as the base large shelf (the three-tank shelf draws 30). -->
+    <!-- Editor and Device Catalog tile: the expansion's Descendant three-tank shelf. -->
+    <InventoryIcon texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" sourcerect="0,818,99,82" origin="0.5,0.5" />
+    <!-- Ten tanks: the legacy tall shelf's own draw, as the base large shelf. The Descendant three-tank shelf also draws 50. -->
     <Powered powerconsumption="50" currpowerconsumption="50" />
+    <!-- The Descendant three-tank shelf's faster refill (DescendantContainers.xml, descendantoxygentankshelf). It replaces
+         the attributes of the inherited Vent's first StatusEffect and keeps its targettags and Conditionals. -->
+    <Vent>
+      <StatusEffect type="OnActive" targettype="Contained" Condition="1.5" Comparison="And"/>
+    </Vent>
     <!-- The base large shelf's container layout: two columns of five rows. -->
     <ItemContainer capacity="10" ItemsUseInventoryPlacement="true" maxstacksize="1" slotsperrow="5" itempos="24,-41" iteminterval="42,-65" itemsperrow="2" itemrotation="0" containedspritedepth="0.83">
       <GuiFrame relativesize="0.25,0.3" />

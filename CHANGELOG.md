@@ -8,3 +8,4 @@
 ## Large Diving Suit Locker - Descendant 1.0.0
 
 - First release of the add-on package: the five-suit locker and the ten-tank shelf in the Home & Harbor Descendant style, using the expansion's own art. Needs Home & Harbor.
+- The Descendant shelf refills tanks at the Descendant three-tank shelf's 1.5x rate. Both items have editor and catalog icons from the expansion.

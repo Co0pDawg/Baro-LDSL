@@ -28,6 +28,9 @@
     <DecorativeSprite name="Suit Shelf Rail" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.82" sourcerect="738,425,152,16" origin="0,0" offset="-50,-153" />
     <DecorativeSprite name="Helmet Cubby Divider" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.815" sourcerect="726,366,10,338" origin="0,0" offset="-54,169" />
     <DecorativeSprite name="Header Plate" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.81" sourcerect="4,566,88,14" origin="0,0" offset="-18,168" />
+    <!-- Editor and Device Catalog tile: the expansion's crate shelf, which these posts and rails come from. Without it the
+         tile would show only the body sprite, the plain panel wall. -->
+    <InventoryIcon texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" sourcerect="720,340,192,365" origin="0.5,0.5" />
     <!-- Five suits to keep topped up: three times the one-suit locker's draw, as the base large locker (the Descendant one-suit locker also draws 30). -->
     <Powered powerconsumption="30" currpowerconsumption="30" />
     <!-- The base large locker's container layout: one suit per row, lying down, helmet in the left cubby. -->
