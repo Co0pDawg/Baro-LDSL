@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+# Workshop preview image: drawn by tools/make_preview.py from the game's art, so never committed.
+docs/workshop/preview.png

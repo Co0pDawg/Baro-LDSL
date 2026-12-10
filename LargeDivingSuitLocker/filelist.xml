@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<contentpackage name="Large Diving Suit Locker" modversion="1.0.0" corepackage="false" gameversion="1.15.38.1">
+  <!-- Adds a five-suit diving suit locker that can be placed from the Home & Harbor Device Catalog (Storage) or in the submarine editor. The catalog entry needs the Home & Harbor expansion; without it the item still loads. -->
+  <Item file="%ModDir%/Items/largedivingsuitlocker.xml" />
+</contentpackage>
