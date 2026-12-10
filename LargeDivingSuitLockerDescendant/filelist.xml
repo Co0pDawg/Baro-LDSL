@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <contentpackage name="Large Diving Suit Locker - Descendant" modversion="1.0.0" corepackage="false" gameversion="1.15.38.1">
-  <!-- A five-suit diving suit locker in the Home & Harbor Descendant style. Its art is read from the expansion, so everything is in a group that loads only when Home & Harbor is enabled; without it this package loads nothing. It does not need the base Large Diving Suit Locker package. -->
+  <!-- A five-suit diving suit locker and a ten-tank oxygen tank shelf in the Home & Harbor Descendant style. Its art is read from the expansion, so everything is in a group that loads only when Home & Harbor is enabled; without it this package loads nothing. It does not need the base Large Diving Suit Locker package. -->
   <Dependency identifier="homeandharbor" SteamAppIds="3714450" isoptional="true" />
   <FileGroup>
     <Conditional dependencies="homeandharbor" />
     <Item file="%ModDir%/Items/descendantlargedivingsuitlocker.xml" />
+    <Item file="%ModDir%/Items/descendantlargeoxygentankshelf.xml" />
     <Text file="%ModDir%/Texts/English.xml" />
   </FileGroup>
 </contentpackage>

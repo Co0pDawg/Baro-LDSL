@@ -16,6 +16,10 @@ Agents can't launch the game, so a person runs these. Enable **Large Diving Suit
 | 9 | Limit | Place more than five in one outpost. | The sixth is refused. |
 | 10 | No expansion | Disable Home & Harbor, keep the mod on, start the game. | No errors; the item is in the submarine editor. |
 | 11 | Assigned Suits | With Assigned Suits and home lockers on, assign a suit while it's in the large locker, have its owner wear it, and send a bot to clean up spare suits. | The bot fills four slots and leaves one empty for the assigned suit. |
+| 12 | Shelf: editor | Submarine editor, search "Large Oxygen Tank Shelf". | Listed under Diving with the tall two-column legacy shelf art. |
+| 13 | Shelf: storage | Put in ten oxygen tanks, then a welding fuel tank in place of one. | Ten slots; each tank shows in its own place, two columns of five, not overlapping. Welding fuel is accepted. The window isn't cut off. |
+| 14 | Shelf: refill | Wire `power_in`; put in part-used tanks. Then cut the power. | Tanks refill while powered, about as fast as in the three-tank shelf (not twice as fast), and stop without power. Draws 50. |
+| 15 | Shelf: catalog | Device Catalog, Storage. | "Large Oxygen Tank Shelf" at 150 marks, 3 iron and 3 rubber; a sixth in one outpost is refused. |
 
 ## Descendant add-on
 
@@ -26,6 +30,7 @@ Enable **Large Diving Suit Locker - Descendant** from `LocalMods`, with Home & H
 | D0 | Load | Start the game and open the console. | No red or yellow lines mentioning `Large Diving Suit Locker - Descendant` or `ldsl_descendantlargedivingsuitlocker`. |
 | D1 | Editor | Submarine editor, search "Large Diving Suit Locker (Descendants)". | Listed under Diving (Descendants). Navy posts and five shelf rails over a dark panel wall, a narrow cubby on the left of each row and a blue plate on the top rail. Flip it horizontally: the art mirrors cleanly. |
 | D2 | Storage | Put in five diving suits. | Five slots in one row; each suit lies on its own shelf, helmet in the left cubby, behind the rails. |
+| D2b | Shelf | Search "Large Oxygen Tank Shelf (Descendants)", place it beside the locker, put in ten tanks. | Same navy posts and rails; tanks in two columns of five, each on a rail. Then repeat checks 14 and 15 for it. |
 | D3 | Power and catalog | Repeat checks 2, 5 and 6 above for this item. | 400 marks, 10 iron, 6 rubber; draws 30; refills like the normal locker. |
 | D4 | Save | Save, quit and reload. | The locker and its suits are still there. |
 | D5 | No expansion | Disable Home & Harbor, keep this package on, start the game. | No errors; the item is simply absent. |

@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <contentpackage name="Large Diving Suit Locker" modversion="1.0.0" corepackage="false" gameversion="1.15.38.1">
-  <!-- Adds a five-suit diving suit locker that can be placed from the Home & Harbor Device Catalog (Storage) or in the submarine editor. The catalog entry needs the Home & Harbor expansion; without it the item still loads. -->
+  <!-- Adds a five-suit diving suit locker and a ten-tank oxygen tank shelf that can be placed from the Home & Harbor Device Catalog (Storage) or in the submarine editor. The catalog entries need the Home & Harbor expansion; without it the items still load. -->
   <Item file="%ModDir%/Items/largedivingsuitlocker.xml" />
+  <Item file="%ModDir%/Items/largeoxygentankshelf.xml" />
+  <Text file="%ModDir%/Texts/English.xml" />
 </contentpackage>

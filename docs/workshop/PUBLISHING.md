@@ -9,8 +9,8 @@ The in-game steps for Barotrauma 1.15.38.1. Two packages, each its own Workshop 
 
 The Descendant add-on needs Home & Harbor. Run `tests/verify_descendant.py` before publishing it, and use its own
 title, page and change note in place of the base package's below (Tags "Item", "Equipment"; change note: `First
-release. A five-suit diving suit locker in the Home & Harbor Descendant style. Needs Home & Harbor. For Barotrauma
-1.15.38.1.`). Don't list the base package under Required Items: the add-on does not need it.
+release. A five-suit diving suit locker and a ten-tank oxygen tank shelf in the Home & Harbor Descendant style. Needs
+Home & Harbor. For Barotrauma 1.15.38.1.`). Don't list the base package under Required Items: the add-on does not need it.
 
 `modversion` is 1.0.0. UI names in quotes are the game's English texts, cited as `EnglishVanilla.xml:<line>`
 (in `<Barotrauma>/Content/Texts/English/`). Names marked *(Steam)* are Steam's own web pages, not game texts.
@@ -52,7 +52,7 @@ release. A five-suit diving suit locker in the Home & Harbor Descendant style. N
 | "Title" | `EnglishVanilla.xml:201` | Leave it: `Large Diving Suit Locker` |
 | "Description" | `EnglishVanilla.xml:202` | Paste all of `docs/workshop/description.bbcode` |
 | "Mod version" | `EnglishVanilla.xml:283` | Check it reads `1.0.0`, the filelist's `modversion` |
-| "Change note" | `EnglishVanilla.xml:211` | `First release. A five-suit diving suit locker with power, oxygen tank refill and a Home & Harbor Device Catalog entry. For Barotrauma 1.15.38.1.` |
+| "Change note" | `EnglishVanilla.xml:211` | `First release. A five-suit diving suit locker and a ten-tank oxygen tank shelf with power, oxygen tank refill and Home & Harbor Device Catalog entries. For Barotrauma 1.15.38.1.` |
 | "Tags" | `EnglishVanilla.xml:203`, `240`, `9469` | "Item", "Equipment" |
 | "Visibility" | `EnglishVanilla.xml:259`, `263` | "Hidden" |
 

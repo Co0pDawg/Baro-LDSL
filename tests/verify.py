@@ -1,8 +1,9 @@
 """Check the "Large Diving Suit Locker" package against the installed game.
 
-Fails if the XML does not parse, the filelist does not list exactly the package's files, the vanilla base item or
-the legacy item changed in a way this mod copies from (sprite rectangles, container layout, name texts), an asset
-or resource identifier does not resolve, or the catalog entry stops matching the Home & Harbor Device Catalog.
+Fails if the XML does not parse, the filelist does not list exactly the package's files, the vanilla base items or
+the legacy items changed in a way this mod copies from (sprite rectangles, container layout, name texts), an asset
+or resource identifier does not resolve, or a catalog entry stops matching the Home & Harbor Device Catalog.
+Covers both items: the large diving suit locker and the large oxygen tank shelf.
 
 Usage: python -I -B tests/verify.py [<Barotrauma install dir>]
 The install folder defaults to BAROTRAUMA_DIR, then the standard Steam folders.
@@ -20,7 +21,13 @@ ITEM_ID = "ldsl_largedivingsuitlocker"
 BASE_ID = "divingsuitlocker"
 LEGACY_ID = "divingsuitlocker2"
 DLC_DIR = Path("DLC") / "Home & Harbor"
+SHELF_FILE = PACKAGE_DIR / "Items" / "largeoxygentankshelf.xml"
+SHELF_ID = "ldsl_largeoxygentankshelf"
+SHELF_BASE_ID = "oxygentankshelf2"
+SHELF_LEGACY_ID = "oxygentankshelf"
+TEXT_FILE = PACKAGE_DIR / "Texts" / "English.xml"
 COPIED_CONTAINER_ATTRS = ("capacity", "slotsperrow", "itempos", "iteminterval", "itemrotation", "containedspritedepth")
+SHELF_CONTAINER_ATTRS = COPIED_CONTAINER_ATTRS + ("itemsperrow", "itemsuseinventoryplacement", "maxstacksize")
 SPRITE_ATTRS = ("depth", "sourcerect", "origin", "offset")
 
 failures = []
@@ -61,6 +68,89 @@ def sprites(item):
     return out
 
 
+def attr(element, name):
+    """Return an attribute by case-insensitive name, as the game reads them."""
+    for key, value in element.attrib.items():
+        if key.lower() == name:
+            return value
+    return None
+
+
+def check_shelf(game, containers, materials, device_catalog, package_texts):
+    """Check the large oxygen tank shelf against vanilla's current and legacy shelves."""
+    shelf_items = list(ET.parse(SHELF_FILE).getroot().iter("Item"))
+    check(len(shelf_items) == 1, f"{SHELF_FILE.name} must define exactly one item")
+    shelf = shelf_items[0] if shelf_items else None
+    if shelf is None or shelf.get("identifier") != SHELF_ID:
+        failures.append(f"{SHELF_ID} not found in {SHELF_FILE}")
+        return
+    check(shelf.get("variantof") == SHELF_BASE_ID, f"{SHELF_ID} is not a variant of {SHELF_BASE_ID}")
+    base = item_by_id(containers, SHELF_BASE_ID)
+    legacy = item_by_id(containers, SHELF_LEGACY_ID)
+    if base is None or legacy is None:
+        failures.append(f"vanilla {SHELF_BASE_ID} or {SHELF_LEGACY_ID} is gone from containers.xml")
+        return
+    check(legacy.get("category") == "Legacy", f"vanilla {SHELF_LEGACY_ID} is no longer a Legacy item; the shelf may be redundant")
+    for component in ("Powered", "ConnectionPanel", "Vent", "ItemContainer"):
+        check(base.find(component) is not None, f"vanilla {SHELF_BASE_ID} lost its <{component}>, which the variant inherits")
+    check(base.find("CatalogItem") is None, f"vanilla {SHELF_BASE_ID} now defines its own <CatalogItem>")
+    check("oxygengenerator" in (base.get("allowedlinks") or ""), f"vanilla {SHELF_BASE_ID} no longer links to the oxygen generator")
+
+    # One refill only: the inherited Vent refills contained tanks, and nothing in the shelf or its inherited
+    # Containable adds the legacy OnContaining refill.
+    vent_effects = base.findall("Vent/StatusEffect")
+    check(
+        any(e.get("type") == "OnActive" and e.get("targettype") == "Contained" for e in vent_effects),
+        f"vanilla {SHELF_BASE_ID}'s Vent no longer refills contained items",
+    )
+    check(base.find("ItemContainer/Containable/StatusEffect") is None, f"vanilla {SHELF_BASE_ID} now also refills in its Containable")
+    check(shelf.find("ItemContainer/Containable") is None, "the shelf must inherit its Containable, not redeclare it")
+    check(shelf.find(".//StatusEffect") is None, "the shelf must not add StatusEffects (the Vent already refills)")
+    check(
+        base.find("ItemContainer/Containable").get("items") == legacy.find("ItemContainer/Containable").get("items"),
+        "the legacy and current shelves no longer accept the same items",
+    )
+
+    check(sprites(shelf) == sprites(legacy), f"shelf sprites differ from vanilla {SHELF_LEGACY_ID}: {sprites(shelf)} vs {sprites(legacy)}")
+    check(shelf.get("scale") == legacy.get("scale"), "shelf scale differs from the legacy shelf")
+    for element in shelf.iter():
+        texture = element.get("texture")
+        if texture is not None:
+            check((game / texture).is_file(), f"texture {texture} not found in the game folder")
+    container, legacy_container = shelf.find("ItemContainer"), legacy.find("ItemContainer")
+    for name in SHELF_CONTAINER_ATTRS:
+        check(
+            attr(container, name) == attr(legacy_container, name),
+            f"shelf ItemContainer {name}: {attr(container, name)} vs legacy {attr(legacy_container, name)}",
+        )
+    slots = sorted(int(icon.get("slotindex")) for icon in container.findall("SlotIcon"))
+    check(slots == list(range(int(container.get("capacity")))), f"shelf slot icons {slots} do not cover every slot")
+    check(shelf.find("Powered") is not None, "the shelf does not set its power draw")
+    check(
+        int(shelf.find("Powered").get("powerconsumption")) == int(legacy.find("Powered").get("powerconsumption")),
+        "the shelf's draw is not the legacy tall shelf's",
+    )
+
+    catalog_item = shelf.find("CatalogItem")
+    check(catalog_item is not None, "the shelf has no <CatalogItem>")
+    if catalog_item is not None:
+        for cost in catalog_item.findall("ResourceCost"):
+            check(item_by_id(materials, cost.get("item")) is not None, f"ResourceCost item {cost.get('item')} is not a vanilla material")
+        if device_catalog is not None:
+            small = [c for c in device_catalog.iter("CatalogItem") if c.get("identifier") == SHELF_BASE_ID]
+            check(len(small) == 1, f"the catalog no longer lists {SHELF_BASE_ID}")
+            if small:
+                ratio = int(container.get("capacity")) / int(base.find("ItemContainer").get("capacity"))
+                check(
+                    int(small[0].get("cost")) < int(catalog_item.get("cost")) < ratio * int(small[0].get("cost")),
+                    "the large shelf should cost more than one small shelf and less than the same number of tanks in small shelves",
+                )
+
+    check(f"<entityname.{SHELF_ID}>" in package_texts, f"text entityname.{SHELF_ID} is missing from {TEXT_FILE.name}")
+    vanilla_texts = (game / "Content" / "Texts" / "English" / "EnglishVanilla.xml").read_text(encoding="utf-8")
+    check(f"<entitydescription.{shelf.get('descriptionidentifier')}>" in vanilla_texts, "the shelf's description text is gone")
+
+
 def main():
     game = find_game_dir(sys.argv)
 
@@ -77,6 +167,9 @@ def main():
         filelist.get("gameversion") == vanilla_package.get("gameversion"),
         f"filelist gameversion {filelist.get('gameversion')} is not the game's {vanilla_package.get('gameversion')}",
     )
+
+    package_texts = TEXT_FILE.read_text(encoding="utf-8")
+    check(ET.fromstring(package_texts).tag == "infotexts", f"{TEXT_FILE.name} is not an infotexts file")
 
     mod_root = ET.parse(ITEM_FILE).getroot()
     mod_items = list(mod_root.iter("Item"))
@@ -153,7 +246,10 @@ def main():
         for name in catalog_item.attrib:
             check(name.lower() in known, f"CatalogItem attribute {name} is not used anywhere in the expansion's catalogs")
     else:
+        device_catalog = None
         print("note: Home & Harbor is not installed; catalog checks skipped")
+
+    check_shelf(game, containers, materials, device_catalog, package_texts)
 
     if failures:
         print("FAILED")

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Items>
+  <!--
+    A ten-tank oxygen tank shelf in the Home & Harbor Descendant style, to stand beside the Descendant large locker.
+    It is a variant of the current small shelf "oxygentankshelf2", like the base Large Oxygen Tank Shelf, so it
+    inherits that item's power connection, wiring panel, oxygen generator link, Containable and Vent refill (one refill,
+    not two). Its footprint and container layout are the base large shelf's (the legacy tall shelf's), and its art is
+    pieced together from the expansion's DescendantContainers.png in the same way as the Descendant locker.
+    Offsets are in sheet pixels from the body's centre (y up) with origin 0,0 (each piece's top-left corner).
+  -->
+  <Item name="" identifier="ldsl_descendantlargeoxygentankshelf" variantof="oxygentankshelf2" descriptionidentifier="oxygentankshelf" subcategory="descendants" scale="0.6">
+    <Sprite name="Descendant Panel Wall" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.84" sourcerect="300,400,92,338" origin="0.5,0.5" />
+    <DecorativeSprite name="Left Post" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.82" sourcerect="722,366,14,338" origin="0,0" offset="-46,169" />
+    <DecorativeSprite name="Right Post" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.82" sourcerect="891,366,14,338" origin="0,0" offset="32,169" />
+    <DecorativeSprite name="Shelf Rail" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.82" sourcerect="738,425,64,16" origin="0,0" offset="-32,169" />
+    <DecorativeSprite name="Shelf Rail" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.82" sourcerect="738,425,64,16" origin="0,0" offset="-32,101" />
+    <DecorativeSprite name="Shelf Rail" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.82" sourcerect="738,425,64,16" origin="0,0" offset="-32,36" />
+    <DecorativeSprite name="Shelf Rail" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.82" sourcerect="738,425,64,16" origin="0,0" offset="-32,-29" />
+    <DecorativeSprite name="Shelf Rail" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.82" sourcerect="738,425,64,16" origin="0,0" offset="-32,-94" />
+    <DecorativeSprite name="Shelf Rail" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.82" sourcerect="738,425,64,16" origin="0,0" offset="-32,-153" />
+    <DecorativeSprite name="Column Divider" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.815" sourcerect="726,366,10,338" origin="0,0" offset="-6,169" />
+    <DecorativeSprite name="Header Plate" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.81" sourcerect="4,566,44,14" origin="0,0" offset="-22,168" />
+    <!-- Ten tanks: the legacy tall shelf's own draw, as the base large shelf (the three-tank shelf draws 30). -->
+    <Powered powerconsumption="50" currpowerconsumption="50" />
+    <!-- The base large shelf's container layout: two columns of five rows. -->
+    <ItemContainer capacity="10" ItemsUseInventoryPlacement="true" maxstacksize="1" slotsperrow="5" itempos="24,-41" iteminterval="42,-65" itemsperrow="2" itemrotation="0" containedspritedepth="0.83">
+      <GuiFrame relativesize="0.25,0.3" />
+      <SlotIcon slotindex="0" texture="Content/UI/StatusMonitorUI.png" sourcerect="64,448,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="1" texture="Content/UI/StatusMonitorUI.png" sourcerect="64,448,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="2" texture="Content/UI/StatusMonitorUI.png" sourcerect="64,448,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="3" texture="Content/UI/StatusMonitorUI.png" sourcerect="64,448,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="4" texture="Content/UI/StatusMonitorUI.png" sourcerect="64,448,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="5" texture="Content/UI/StatusMonitorUI.png" sourcerect="64,448,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="6" texture="Content/UI/StatusMonitorUI.png" sourcerect="64,448,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="7" texture="Content/UI/StatusMonitorUI.png" sourcerect="64,448,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="8" texture="Content/UI/StatusMonitorUI.png" sourcerect="64,448,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="9" texture="Content/UI/StatusMonitorUI.png" sourcerect="64,448,64,64" origin="0.5,0.5" />
+    </ItemContainer>
+    <!-- Home & Harbor Device Catalog, Storage, priced as the base large shelf. -->
+    <CatalogItem catalog="devicecatalog" category="storage" cost="150" attachestofloor="false" maxperoutpost="5">
+      <ResourceCost item="iron" amount="3" />
+      <ResourceCost item="rubber" amount="3" />
+    </CatalogItem>
+  </Item>
+</Items>
