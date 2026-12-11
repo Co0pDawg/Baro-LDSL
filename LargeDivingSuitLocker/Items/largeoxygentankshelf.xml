@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Items>
+  <!--
+    A ten-tank oxygen tank shelf: the legacy tall shelf "oxygentankshelf" brought back as a working device. It is a
+    variant of the current small shelf "oxygentankshelf2", so it inherits that item's power connection, wiring panel,
+    link to the oxygen generator and its refill. The refill is the small shelf's Vent, which tops up every contained
+    oxygen source while powered; the legacy shelf's own refill (a StatusEffect on its Containable) is not copied, and
+    the Containable is inherited unchanged, so tanks are not refilled twice.
+    The art, sprite rectangle, scale and container layout are copied from the legacy item, which is left untouched;
+    tests/verify.py fails if vanilla changes them. The name is this package's (nameidentifier is set because the base's "oxygentankshelf" would otherwise be
+    inherited); the description is the legacy shelf's.
+  -->
+  <Item name="" identifier="ldsl_largeoxygentankshelf" variantof="oxygentankshelf2" nameidentifier="ldsl_largeoxygentankshelf" descriptionidentifier="oxygentankshelf" scale="0.6">
+    <Sprite name="Oxygen Tank Shelf" texture="Content/Items/Containers/DivingSuitLocker.png" depth="0.84" sourcerect="0,0,92,338" origin="0.5,0.5" />
+    <!-- Ten tanks: the legacy tall shelf's own draw (the three-tank shelf draws 30). -->
+    <Powered powerconsumption="50" currpowerconsumption="50" />
+    <ItemContainer capacity="10" ItemsUseInventoryPlacement="true" maxstacksize="1" slotsperrow="5" itempos="24,-41" iteminterval="42,-65" itemsperrow="2" itemrotation="0" containedspritedepth="0.83">
+      <GuiFrame relativesize="0.25,0.3" />
+      <SlotIcon slotindex="0" texture="Content/UI/StatusMonitorUI.png" sourcerect="64,448,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="1" texture="Content/UI/StatusMonitorUI.png" sourcerect="64,448,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="2" texture="Content/UI/StatusMonitorUI.png" sourcerect="64,448,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="3" texture="Content/UI/StatusMonitorUI.png" sourcerect="64,448,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="4" texture="Content/UI/StatusMonitorUI.png" sourcerect="64,448,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="5" texture="Content/UI/StatusMonitorUI.png" sourcerect="64,448,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="6" texture="Content/UI/StatusMonitorUI.png" sourcerect="64,448,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="7" texture="Content/UI/StatusMonitorUI.png" sourcerect="64,448,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="8" texture="Content/UI/StatusMonitorUI.png" sourcerect="64,448,64,64" origin="0.5,0.5" />
+      <SlotIcon slotindex="9" texture="Content/UI/StatusMonitorUI.png" sourcerect="64,448,64,64" origin="0.5,0.5" />
+    </ItemContainer>
+    <!-- Home & Harbor Device Catalog, Storage. The three-tank shelf there costs 50 marks, 1 iron and 1 rubber (max 20); this holds 10/3 as many. The base game ignores this element when the expansion is off. -->
+    <CatalogItem catalog="devicecatalog" category="storage" cost="150" attachestofloor="false" maxperoutpost="5">
+      <ResourceCost item="iron" amount="3" />
+      <ResourceCost item="rubber" amount="3" />
+    </CatalogItem>
+  </Item>
+</Items>
