@@ -246,6 +246,29 @@ def check_item(
         if sprite.tag != "InventoryIcon":
             depth = float(sprite.get("depth", "0"))
             check(0 < depth < 1, f"{spec.identifier} {sprite.get('name')} depth {depth} is outside 0..1")
+    # The dark back wall: behind the stored items (which the game draws at the body's depth minus
+    # (body depth - containedspritedepth) / 10000) and in front of the body, and inside the body's footprint.
+    body_depth = float(body.get("depth", "0"))
+    contained_depth = body_depth + (float(container.get("containedspritedepth", "0")) - body_depth) / 10000
+    body_w, body_h = (int(v) for v in body.get("sourcerect", "0,0,0,0").split(",")[2:])
+    walls = [e for e in sprites if e.get("name") == "Dark Interior"]
+    check(len(walls) == 1, f"{spec.identifier} needs one 'Dark Interior' DecorativeSprite")
+    for wall in walls:
+        depth = float(wall.get("depth", "0"))
+        check(
+            contained_depth < depth < body_depth,
+            f"{spec.identifier} dark interior depth {depth} is not between the stored items ({contained_depth:.7f}) and the body ({body_depth})",
+        )
+        _, _, w, h = (int(v) for v in wall.get("sourcerect", "0,0,0,0").split(","))
+        scale = float(wall.get("scale", "1"))
+        ox, oy = (float(v) for v in wall.get("origin", "0.5,0.5").split(","))
+        dx, dy = (float(v) for v in wall.get("offset", "0,0").split(","))
+        left = body_w / 2 + dx - ox * w * scale
+        top = body_h / 2 - dy - oy * h * scale
+        check(
+            left >= 0 and top >= 0 and left + w * scale <= body_w and top + h * scale <= body_h,
+            f"{spec.identifier} dark interior ({left:.0f},{top:.0f} {w * scale:.0f}x{h * scale:.0f}) spills outside the body",
+        )
     for element in item.iter():
         texture = element.get("texture")
         if texture is not None and element.tag not in ("Sprite", "DecorativeSprite", "InventoryIcon"):

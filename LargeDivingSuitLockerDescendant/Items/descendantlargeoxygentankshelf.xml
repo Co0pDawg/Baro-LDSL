@@ -12,6 +12,10 @@
   -->
   <Item name="" identifier="ldsl_descendantlargeoxygentankshelf" variantof="oxygentankshelf2" nameidentifier="ldsl_descendantlargeoxygentankshelf" descriptionidentifier="oxygentankshelf" subcategory="descendants" scale="0.6">
     <Sprite name="Descendant Panel Wall" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.84" sourcerect="300,400,92,338" origin="0.5,0.5" />
+    <!-- Dark back wall: the single Descendant locker's near-black interior, scaled up 3x to cover every bay behind the
+         frame. Stored items draw at the body's depth minus (0.84 - containedspritedepth) / 10000, about 0.839999, so
+         this layer must sit between that and the body's 0.84 to stay behind them; at 0.835 it would hide them. -->
+    <DecorativeSprite name="Dark Interior" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.8399995" sourcerect="12,592,24,110" origin="0,0" offset="-36,165" scale="3" />
     <DecorativeSprite name="Left Post" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.82" sourcerect="722,366,14,338" origin="0,0" offset="-46,169" />
     <DecorativeSprite name="Right Post" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.82" sourcerect="891,366,14,338" origin="0,0" offset="32,169" />
     <DecorativeSprite name="Shelf Rail" texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Containers/DescendantContainers.png" depth="0.82" sourcerect="738,425,64,16" origin="0,0" offset="-32,169" />
